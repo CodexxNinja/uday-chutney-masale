@@ -1,0 +1,44 @@
+# Netlify clean URL rewrites and /home fallback redirects
+
+[[redirects]]
+  from = "/"
+  to = "/home"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/shop"
+  to = "/shop.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-story"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/product"
+  to = "/product.html"
+  status = 200
+
+[[redirects]]
+  from = "/basket"
+  to = "/checkout.html"
+  status = 200
+
+# Redirect any unknown or modified URL to /home (while still serving existing static assets)
+[[redirects]]
+  from = "/*"
+  to = "/home"
+  status = 302
+  force = false
