@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | Uday Chutney and Masale</title>
-  <meta name="description" content="Get in touch with Uday Chutney and Masale, Kolhapur — call, WhatsApp, or find us on the map." />
-  <meta property="og:title" content="Contact Us | Uday Chutney and Masale" />
-  <meta property="og:description" content="Get in touch with Uday Chutney and Masale, Kolhapur — call, WhatsApp, or find us on the map." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://udaychutneymasale.netlify.app/contact.html" />
-  <meta property="og:image" content="https://udaychutneymasale.netlify.app/images/logo/uday-logo.jpg" />
-  <link rel="icon" type="image/jpeg" href="images/logo/uday-logo.jpg" />
-  
+  <title>Contact Us | Uday Masale</title>
+  <meta name="description" content="Get in touch with Uday Masale, Kolhapur — call, WhatsApp, email, or find us on Google Maps." />
+  <link rel="icon" type="image/png" href="images/logo/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
@@ -20,38 +15,40 @@
 
   <div id="site-header"></div>
 
-  <section class="section">
+  <section class="page-banner">
     <div class="container">
-      <h1 class="section-title">Contact Us</h1>
-      <p class="section-subtitle">We'd love to hear from you.</p>
+      <div style="margin-bottom:14px;">
+        <a href="/home" class="btn btn-outline-light btn-sm" style="border-radius:var(--radius-pill);">&larr; Back to Home</a>
+      </div>
+      <span class="section-eyebrow" style="color:var(--accent-gold);">Kolhapur, Maharashtra</span>
+      <h1>Contact Us</h1>
+      <p>Have a question about bulk packs, availability, or delivery? Reach out directly via WhatsApp or phone.</p>
+    </div>
+  </section>
 
+  <section class="section section-cream">
+    <div class="container">
       <div class="contact-layout">
-        <div class="contact-info-col">
+        <div class="contact-info-card">
           <div class="contact-info-item">
             <h3>Business</h3>
-            <p id="contact-business-name"></p>
-            <p id="contact-business-tagline"></p>
+            <strong id="contact-business-name" style="font-size:1.15rem; display:block;"></strong>
+            <span id="contact-business-tagline" style="color:var(--text-muted); font-size:0.9rem;"></span>
           </div>
 
           <div class="contact-info-item">
-            <h3>Reach Us</h3>
-            <a id="contact-phone-link" class="contact-action-link" href="#">
-              📞 Call Now
-            </a>
-            <a id="contact-whatsapp-link" class="contact-action-link" href="#" target="_blank" rel="noopener">
-              💬 WhatsApp
-            </a>
-            <a id="contact-email-link" class="contact-action-link" href="#">
-              ✉️ Email Us
-            </a>
+            <h3>Direct Channels</h3>
+            <div>
+              <a id="contact-phone-link" class="contact-action-link" href="#">📞 Call Now</a>
+              <a id="contact-whatsapp-link" class="contact-action-link" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a id="contact-email-link" class="contact-action-link" href="#">✉️ Email Us</a>
+            </div>
           </div>
 
           <div class="contact-info-item">
             <h3>Location</h3>
-            <p id="contact-city-state"></p>
-            <a id="contact-maps-link" class="contact-action-link" href="#" target="_blank" rel="noopener">
-              📍 Get Directions
-            </a>
+            <p id="contact-city-state" style="margin-bottom:8px;"></p>
+            <a id="contact-maps-link" class="contact-action-link" href="#" target="_blank" rel="noopener">📍 Get Directions</a>
           </div>
 
           <div class="contact-info-item">
@@ -61,16 +58,12 @@
 
           <div class="contact-info-item" id="contact-social-item">
             <h3>Follow Us</h3>
-            <div class="contact-social-links" id="contact-social-links">
-              <!-- Rendered by js/contact.js -->
-            </div>
+            <div id="contact-social-links"></div>
           </div>
         </div>
 
-        <div class="contact-map-col">
-          <div class="contact-map-embed" id="contact-map-embed">
-            <!-- Rendered by js/contact.js -->
-          </div>
+        <div class="contact-map-embed" id="contact-map-embed">
+          <!-- Rendered by js/contact.js -->
         </div>
       </div>
     </div>

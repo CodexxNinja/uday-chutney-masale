@@ -1,10 +1,9 @@
 // js/shop.js
-// Logic for shop.html: search, category filter, sorting, rendering.
+// Logic for shop.html: live search, category filtering, sorting, and variant selection.
 
 let SHOP_ALL_PRODUCTS = [];
 let SHOP_CATEGORIES = [];
 let SHOP_ACTIVE_CATEGORY = 'all';
-
 
 async function initShopPage() {
   const [products, categories] = await Promise.all([
@@ -13,24 +12,37 @@ async function initShopPage() {
   ]);
   SHOP_ALL_PRODUCTS = products;
   SHOP_CATEGORIES = categories;
-  CATEGORY_CACHE = categories; // used by shopProductCardHTML for category display name
 
   const urlCategory = getUrlParam('category');
-  if (urlCategory) SHOP_ACTIVE_CATEGORY = urlCategory;
+  if (urlCategory) {
+    const isValidCat = categories.some(c => c.id === urlCategory);
+    if (!isValidCat) {
+      window.location.replace('/home');
+      return;
+    }
+    SHOP_ACTIVE_CATEGORY = urlCategory;
+  }
 
   renderCategoryChips();
   applyShopFilters();
 
   document.getElementById('shop-search-input').addEventListener('input', applyShopFilters);
   document.getElementById('shop-sort-select').addEventListener('change', applyShopFilters);
+  document.getElementById('reset-shop-filters').addEventListener('click', () => {
+    SHOP_ACTIVE_CATEGORY = 'all';
+    document.getElementById('shop-search-input').value = '';
+    renderCategoryChips();
+    applyShopFilters();
+  });
 }
 
 function renderCategoryChips() {
   const wrap = document.getElementById('shop-category-chips');
-  const chips = [{ id: 'all', name: 'All' }, ...SHOP_CATEGORIES];
+  const chips = [{ id: 'all', name: 'All Products' }, ...SHOP_CATEGORIES];
 
   wrap.innerHTML = chips.map(cat => `
-    <button class="category-chip ${cat.id === SHOP_ACTIVE_CATEGORY ? 'active' : ''}"
+    <button type="button"
+            class="category-chip ${cat.id === SHOP_ACTIVE_CATEGORY ? 'active' : ''}"
             data-category="${cat.id}">
       ${cat.name}
     </button>
@@ -53,7 +65,8 @@ function applyShopFilters() {
     const matchesCategory = SHOP_ACTIVE_CATEGORY === 'all' || p.category === SHOP_ACTIVE_CATEGORY;
     const matchesSearch = !searchTerm ||
       p.name.toLowerCase().includes(searchTerm) ||
-      p.shortDescription.toLowerCase().includes(searchTerm);
+      p.shortDescription.toLowerCase().includes(searchTerm) ||
+      (p.description && p.description.toLowerCase().includes(searchTerm));
     return matchesCategory && matchesSearch && p.available;
   });
 

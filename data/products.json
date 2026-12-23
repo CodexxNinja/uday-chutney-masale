@@ -1,89 +1,155 @@
 {
   "categories": [
-    { "id": "chutney-masalas", "name": "Chutney Masalas" },
-    { "id": "everyday-masalas", "name": "Everyday Masalas" },
-    { "id": "chilli-powder", "name": "Chilli Powder" }
+    {
+      "id": "chutney-masalas",
+      "name": "Chutney Masalas",
+      "description": "Authentic Kolhapuri Kanda Lasun & dry chutney blends"
+    },
+    {
+      "id": "kolhapuri-specials",
+      "name": "Kolhapuri Specials",
+      "description": "Misal, Pandhara Rassa, Chicken Mutton & Egg Curry masalas"
+    },
+    {
+      "id": "everyday-masalas",
+      "name": "Everyday Masalas",
+      "description": "Shahi Paneer & Rice / Bhatacha masalas for daily cooking"
+    },
+    {
+      "id": "chilli-powder",
+      "name": "Chilli Powder",
+      "description": "Kashmiri, Byadgi & Jawari special red chilli powder"
+    }
   ],
   "products": [
     {
-      "id": "UDAY001",
-      "name": "Hotel Special Kanda Lasun Masala",
+      "id": "UDAY101",
+      "name": "Hotel King Kanda Lasun Masala Chutney",
       "category": "chutney-masalas",
-      "shortDescription": "Special Kolhapuri onion-garlic chutney masala.",
-      "description": "Hotel Special Kanda Lasun Masala — placeholder description, to be replaced with wording confirmed by the business owner.",
-      "descriptionIsPlaceholder": true,
-      "image": "images/products/hotel-special-kanda-lasun-masala.jpg",
+      "badge": "Bestseller",
+      "shortDescription": "Special Kolhapuri zanzanit kanda lasun chutney — bold onion-garlic aroma and authentic heat.",
+      "description": "Our signature Hotel King Kanda Lasun Masala Chutney is crafted in the traditional Kolhapuri style with sun-dried red chillies, caramelized onion, garlic, coriander, and roasted whole spices. Available in both 100g everyday packs and 1kg bulk packs.",
+      "howToUse": "Add 1–2 teaspoons to hot oil tempering for curries, misal, or dry vegetables, or serve directly with groundnut oil alongside bhakri.",
+      "ingredients": ["Red Chillies", "Onion", "Garlic", "Coriander Seeds", "Cumin", "Sesame", "Dry Coconut", "Whole Spices"],
+      "image": "images/products/hotel-king-kanda-lasun-masala.jpg",
       "variants": [
-        { "weight": "1 pack", "price": 20, "priceConfirmed": true }
+        { "weight": "100g", "price": 20, "priceConfirmed": true },
+        { "weight": "1kg", "price": 220, "priceConfirmed": true }
       ],
-      "variantsNote": "Packaging also mentions 1 kg and 1/2 kg sizes — prices not yet confirmed.",
-      "ingredients": [],
       "available": true,
       "featured": true
     },
     {
-      "id": "UDAY002",
-      "name": "Uday Special Onion Garlic Masala (No. 1)",
-      "category": "chutney-masalas",
-      "shortDescription": "Uday's flagship onion-garlic masala.",
-      "description": "Uday Special Onion Garlic Masala — placeholder description, to be replaced with wording confirmed by the business owner.",
-      "descriptionIsPlaceholder": true,
-      "image": "images/products/uday-special-onion-garlic-masala.jpg",
+      "id": "UDAY102",
+      "name": "Special Chicken Mutton Masala",
+      "category": "kolhapuri-specials",
+      "badge": "Rassa Special",
+      "shortDescription": "Kolhapuri Chicken Mutton Gravy Mix for spicy, hotel-style charcharit chicken and zanzanit mutton.",
+      "description": "Rassa Mandal Special Kolhapuri Chicken Mutton Gravy Mix brings authentic hotel-style flavour to your home kitchen. Crafted for rich red rassa, fry, and sukka dishes.",
+      "howToUse": "Cook marinated chicken or mutton with onion-garlic paste, add 2 tablespoons of Special Chicken Mutton Masala, and simmer until rich gravy forms.",
+      "ingredients": ["Kolhapuri Chillies", "Coriander", "Black Pepper", "Cloves", "Cinnamon", "Star Anise", "Stone Flower", "Garlic"],
+      "image": "images/products/special-chicken-mutton-masala.jpg",
       "variants": [
-        { "weight": "1 pack", "price": null, "priceConfirmed": false }
+        { "weight": "1 Pack", "price": 20, "priceConfirmed": true }
       ],
-      "variantsNote": "Price not visible on packaging — needs confirmation.",
-      "ingredients": [],
       "available": true,
       "featured": true
     },
     {
-      "id": "UDAY003",
-      "name": "Lal Tikhat Special Chilli Powder",
+      "id": "UDAY103",
+      "name": "Kolhapuri Pandhara Rassa Masala",
+      "category": "kolhapuri-specials",
+      "badge": "Ready to Cook",
+      "shortDescription": "Authentic Kolhapuri white broth spice mix (20g) — creamy, aromatic, and mild.",
+      "description": "Traditional Kolhapuri Pandhara Rassa Masala in a convenient 20g ready-to-cook pack. Blended with aromatic whole spices, sesame, and cashew-coconut notes for silky white rassa.",
+      "howToUse": "Simmer 1 pack (20g) in chicken or mutton stock with coconut milk and crushed garlic for authentic Kolhapuri Pandhara Rassa.",
+      "ingredients": ["White Pepper", "Green Cardamom", "Cloves", "Cinnamon", "Bay Leaf", "Sesame", "Poppy Seeds", "Cashew"],
+      "image": "images/products/kolhapuri-pandhara-rassa-masala.jpg",
+      "variants": [
+        { "weight": "20g", "price": 10, "priceConfirmed": true }
+      ],
+      "available": true,
+      "featured": true
+    },
+    {
+      "id": "UDAY104",
+      "name": "Kolhapuri Misal Masala",
+      "category": "kolhapuri-specials",
+      "badge": "Ready to Cook",
+      "shortDescription": "Authentic Kolhapuri Misal Masala for fiery, flavourful kat and tarri at home.",
+      "description": "Crafted for true Kolhapuri Misal lovers, this ready-to-cook spice blend delivers the signature red tarri, deep roasted aroma, and balanced spice kick for matki misal.",
+      "howToUse": "Sauté onion, ginger-garlic, and tomato, add 1.5–2 tablespoons of Kolhapuri Misal Masala, and simmer with sprouted matki to create rich tarri.",
+      "ingredients": ["Kolhapuri Red Chillies", "Dry Coconut", "Coriander", "Cumin", "Cloves", "Cinnamon", "Black Cardamom", "Asafoetida"],
+      "image": "images/products/kolhapuri-misal-masala.jpg",
+      "variants": [
+        { "weight": "1 Pack", "price": 10, "priceConfirmed": true }
+      ],
+      "available": true,
+      "featured": true
+    },
+    {
+      "id": "UDAY105",
+      "name": "Egg Curry Masala",
+      "category": "kolhapuri-specials",
+      "badge": "₹10 Pack",
+      "shortDescription": "Rich spice mix for Anda Curry, Anda Fry, and Anda Masala — hotel taste at home.",
+      "description": "Specially balanced for egg dishes, Uday Egg Curry Masala makes preparing flavourful anda curry, anda fry, or anda masala effortless and delicious.",
+      "howToUse": "Sauté onion-tomato base, add 1 pack of Egg Curry Masala, simmer with boiled or fried eggs, and garnish with fresh coriander.",
+      "ingredients": ["Red Chillies", "Coriander", "Turmeric", "Cumin", "Garlic", "Ginger", "Garam Masala Spices"],
+      "image": "images/products/egg-curry-masala.jpg",
+      "variants": [
+        { "weight": "1 Pack", "price": 10, "priceConfirmed": true }
+      ],
+      "available": true,
+      "featured": true
+    },
+    {
+      "id": "UDAY106",
+      "name": "Red Chilli Powder",
       "category": "chilli-powder",
-      "shortDescription": "Special red & hot chilli powder — Kashmiri, Byadgi, Jawari blend.",
-      "description": "Lal Tikhat Special Chilli Powder — placeholder description, to be replaced with wording confirmed by the business owner.",
-      "descriptionIsPlaceholder": true,
-      "image": "images/products/lal-tikhat-chilli-powder.jpg",
+      "badge": "Pure Blend",
+      "shortDescription": "Lal Tikhat Special Chilli Powder — crafted from select Kashmiri, Byadgi & Jawari chillies.",
+      "description": "A vibrant, pure blend of Kashmiri, Byadgi, and Jawari red chillies. Ground from handpicked chillies for natural deep crimson colour and crisp heat.",
+      "howToUse": "Use in everyday curries, amti, tadka, chutneys, and pickles for rich colour and authentic spice.",
+      "ingredients": ["Kashmiri Red Chillies", "Byadgi Chillies", "Jawari Red Chillies"],
+      "image": "images/products/red-chilli-powder.jpg",
       "variants": [
-        { "weight": "1 pack", "price": 10, "priceConfirmed": true }
+        { "weight": "1 Pack", "price": 10, "priceConfirmed": true }
       ],
-      "variantsNote": "",
-      "ingredients": [],
       "available": true,
       "featured": true
     },
     {
-      "id": "UDAY004",
+      "id": "UDAY107",
       "name": "Shahi Paneer Masala",
       "category": "everyday-masalas",
-      "shortDescription": "Blend for making Shahi Paneer at home.",
-      "description": "Shahi Paneer Masala — placeholder description, to be replaced with wording confirmed by the business owner.",
-      "descriptionIsPlaceholder": true,
+      "badge": "₹10 Pack",
+      "shortDescription": "Royal spice blend for creamy, aromatic Shahi Paneer at home.",
+      "description": "Fragrant royal blend designed for rich, restaurant-style Shahi Paneer. Balances warm whole spices with gentle heat to complement creamy paneer gravies.",
+      "howToUse": "Simmer 1 pack in tomato-cashew gravy with paneer cubes and cream for 5 minutes.",
+      "ingredients": ["Coriander", "Cumin", "Green Cardamom", "Cinnamon", "Cloves", "Nutmeg", "Kashmiri Chilli", "Turmeric"],
       "image": "images/products/shahi-paneer-masala.jpg",
       "variants": [
-        { "weight": "1 pack", "price": 10, "priceConfirmed": true }
+        { "weight": "1 Pack", "price": 10, "priceConfirmed": true }
       ],
-      "variantsNote": "",
-      "ingredients": [],
       "available": true,
-      "featured": false
+      "featured": true
     },
     {
-      "id": "UDAY005",
-      "name": "Uday Bhataacha Masala",
+      "id": "UDAY108",
+      "name": "Uday Rice / Bhatacha Masala",
       "category": "everyday-masalas",
-      "shortDescription": "For biryani, pulao and masale bhat.",
-      "description": "Uday Bhataacha Masala — placeholder description, to be replaced with wording confirmed by the business owner.",
-      "descriptionIsPlaceholder": true,
-      "image": "images/products/bhatacha-masala.jpg",
+      "badge": "₹10 Pack",
+      "shortDescription": "Traditional spice mix for Biryani, Pulao, and authentic Maharashtrian Masale Bhat.",
+      "description": "Infuses every grain of rice with festive warmth. Ideal for traditional masale bhat, vegetable pulao, and fragrant biryani.",
+      "howToUse": "Add 1 pack while sautéing vegetables and rice before cooking for aromatic masale bhat or pulao.",
+      "ingredients": ["Bay Leaf", "Star Anise", "Black Cardamom", "Cinnamon", "Cloves", "Cumin", "Coriander", "Stone Flower"],
+      "image": "images/products/uday-bhatacha-masala.jpg",
       "variants": [
-        { "weight": "1 pack", "price": 10, "priceConfirmed": true }
+        { "weight": "1 Pack", "price": 10, "priceConfirmed": true }
       ],
-      "variantsNote": "",
-      "ingredients": [],
       "available": true,
-      "featured": false
+      "featured": true
     }
   ]
 }

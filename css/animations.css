@@ -1,90 +1,104 @@
-/* css/animations.css */
-/* Subtle, purposeful animations only — no parallax, no spinning, no heavy transitions */
-
-/* ---------- Fade-in on load (hero) ---------- */
-.fade-in {
-  opacity: 0;
-  transform: translateY(12px);
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-.hero-text.fade-in {
-  animation-delay: 0.05s;
-}
-
-.hero-image.fade-in {
-  animation-delay: 0.15s;
-}
+/* ==========================================================================
+   ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
 
 @keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ---------- Scroll-triggered fade-in for sections ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+.fade-in {
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.fade-in-delay {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 
-/* ---------- Cart badge pulse on update ---------- */
 @keyframes badgePulse {
   0% { transform: scale(1); }
-  50% { transform: scale(1.3); }
+  50% { transform: scale(1.22); }
   100% { transform: scale(1); }
 }
 
-.cart-badge.pulse {
+.pulse {
   animation: badgePulse 0.3s ease;
 }
 
-/* ---------- Small "added to cart" toast ---------- */
-.toast {
-  position: fixed;
-  bottom: 90px;
-  right: 22px;
-  background: var(--color-header);
-  color: var(--color-white);
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  font-size: 0.9rem;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 200;
-  pointer-events: none;
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.toast.show {
+/* Scroll Reveal Animations for Story Chapters (visible by default for safety) */
+.reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-up.in-view {
   opacity: 1;
   transform: translateY(0);
 }
 
-@media (max-width: 480px) {
-  .toast {
-    right: 16px;
-    left: 16px;
-    bottom: 80px;
-    text-align: center;
-  }
+/* Cart Add & Remove Animations */
+@keyframes cartBouncePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22) rotate(-6deg); }
+  65% { transform: scale(0.94) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
-/* Respect reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .fade-in,
-  .reveal {
-    animation: none;
-    transition: none;
-    opacity: 1;
-    transform: none;
-  }
+@keyframes cartRemoveShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-4deg); }
+  50% { transform: translateX(5px) rotate(4deg); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes floatDeltaUp {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  25% { opacity: 1; transform: translate(-50%, -6px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(0.95); }
+}
+
+@keyframes floatDeltaDown {
+  0% { opacity: 0; transform: translate(-50%, -8px) scale(0.85); }
+  25% { opacity: 1; transform: translate(-50%, 0px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+}
+
+@keyframes itemSlideOut {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: translateX(36px) scale(0.95); }
+}
+
+.cart-float.cart-pop {
+  animation: cartBouncePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-float.cart-remove-pop {
+  animation: cartRemoveShake 0.4s ease;
+}
+
+.drawer-item.removing-item,
+.cart-item.removing-item {
+  animation: itemSlideOut 0.28s ease forwards;
+  pointer-events: none;
 }

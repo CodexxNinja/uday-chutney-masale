@@ -1,12 +1,14 @@
 // js/products.js
-// Loads product data from data/products.json and exposes helper functions.
+// Loads product catalog from data/products.json and renders interactive product cards.
 
 let PRODUCT_DATA = null;
+let CATEGORY_CACHE = [];
 
 async function loadProductData() {
   if (PRODUCT_DATA) return PRODUCT_DATA;
-  const res = await fetch('data/products.json');
+  const res = await fetch(`data/products.json?v=${Date.now()}`, { cache: 'no-store' });
   PRODUCT_DATA = await res.json();
+  CATEGORY_CACHE = PRODUCT_DATA.categories || [];
   return PRODUCT_DATA;
 }
 
@@ -30,61 +32,87 @@ async function getProductById(id) {
   return products.find(p => p.id === id);
 }
 
-async function getProductsByCategory(categoryId) {
-  const products = await getAllProducts();
-  if (!categoryId || categoryId === 'all') return products;
-  return products.filter(p => p.category === categoryId);
-}
-
-function getCategoryName(categoryId, categories) {
-  const found = categories.find(c => c.id === categoryId);
+function getCategoryDisplayName(categoryId) {
+  const found = CATEGORY_CACHE.find(c => c.id === categoryId);
   return found ? found.name : categoryId;
 }
 
-// Returns the lowest-priced confirmed variant, or null if no price is confirmed yet.
 function getDisplayPrice(product) {
   const confirmed = product.variants.filter(v => v.priceConfirmed && v.price != null);
   if (confirmed.length === 0) return null;
   return Math.min(...confirmed.map(v => v.price));
 }
 
-// ---------- Shared product card rendering (used by homepage + shop page) ----------
-
-let CATEGORY_CACHE = [];
-
-function getCategoryDisplayName(categoryId) {
-  return getCategoryName(categoryId, CATEGORY_CACHE);
+function formatVariantPrice(variant) {
+  return (variant && variant.priceConfirmed && variant.price != null)
+    ? `₹${variant.price}`
+    : 'Price on request';
 }
 
 function productCardHTML(product) {
-  const price = getDisplayPrice(product);
-  const priceLabel = price != null ? `₹${price}` : 'Price on request';
+  const defaultVariant = product.variants[0];
+  const priceLabel = formatVariantPrice(defaultVariant);
 
   return `
-    <div class="product-card">
-      <a href="product.html?id=${product.id}" class="product-card-image">
+    <article class="product-card" data-product-id="${product.id}" data-selected-variant="0">
+      <a href="/product?id=${product.id}" class="product-card-image">
         <img src="${product.image}" alt="${product.name}" loading="lazy" />
+        ${product.badge ? `<span class="product-card-badge">${product.badge}</span>` : ''}
       </a>
       <div class="product-card-body">
         <span class="product-card-category">${getCategoryDisplayName(product.category)}</span>
-        <a href="product.html?id=${product.id}" class="product-card-name">${product.name}</a>
-        <span class="product-card-price">${priceLabel}</span>
-        <div class="product-card-actions">
-          <a href="product.html?id=${product.id}" class="btn btn-outline">View Details</a>
-          <button class="btn btn-primary" onclick="quickAddToCart('${product.id}')">Add to Cart</button>
+        <a href="/product?id=${product.id}" class="product-card-name">${product.name}</a>
+        <p class="product-card-desc">${product.shortDescription}</p>
+
+        <div class="product-card-variants" role="group" aria-label="Select weight">
+          ${product.variants.map((v, idx) => `
+            <button type="button"
+                    class="card-variant-pill ${idx === 0 ? 'active' : ''}"
+                    onclick="selectCardVariant(this, '${product.id}', ${idx})">
+              ${v.weight}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="product-card-footer">
+          <span class="product-card-price" id="card-price-${product.id}">${priceLabel}</span>
+          <div class="product-card-actions">
+            <a href="/product?id=${product.id}" class="btn btn-outline btn-sm">Details</a>
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickAddToCart('${product.id}')">Add</button>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
   `;
 }
 
-function quickAddToCart(productId) {
-  getProductById(productId).then(product => {
-    if (!product) return;
-    const variant = product.variants[0];
-    addToCart(product, variant, 1);
-    showToast(`${product.name} added to cart`);
-  });
+async function selectCardVariant(btn, productId, variantIndex) {
+  const card = btn.closest('.product-card');
+  if (!card) return;
+  card.dataset.selectedVariant = String(variantIndex);
+
+  card.querySelectorAll('.card-variant-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+
+  const product = await getProductById(productId);
+  if (!product) return;
+  const variant = product.variants[variantIndex];
+  const priceEl = document.getElementById(`card-price-${productId}`);
+  if (priceEl && variant) {
+    priceEl.textContent = formatVariantPrice(variant);
+  }
+}
+
+async function quickAddToCart(productId) {
+  const product = await getProductById(productId);
+  if (!product) return;
+
+  const card = document.querySelector(`.product-card[data-product-id="${productId}"]`);
+  const variantIdx = card ? parseInt(card.dataset.selectedVariant || '0', 10) : 0;
+  const variant = product.variants[variantIdx] || product.variants[0];
+
+  addToCart(product, variant, 1);
+  showToast(`${product.name} (${variant.weight}) added to basket`);
 }
 
 function showToast(message) {
@@ -97,7 +125,7 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
 function getUrlParam(name) {

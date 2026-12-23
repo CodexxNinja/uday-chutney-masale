@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="product-page-title">Product | Uday Chutney and Masale</title>
-  <meta name="description" id="product-page-description" content="Explore our chutneys and masalas from Uday Chutney and Masale, Kolhapur." />
-  <meta property="og:title" content="Product | Uday Chutney and Masale" />
-  <meta property="og:description" content="Explore our chutneys and masalas from Uday Chutney and Masale, Kolhapur." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://udaychutneymasale.netlify.app/product.html" />
-  <meta property="og:image" content="https://udaychutneymasale.netlify.app/images/logo/uday-logo.jpg" />
-  <link rel="icon" type="image/jpeg" href="images/logo/uday-logo.jpg" />
-
+  <title id="product-page-title">Product | Uday Masale</title>
+  <meta name="description" id="product-page-description" content="Explore our authentic Kolhapuri chutneys and masalas from Uday Masale." />
+  <link rel="icon" type="image/png" href="images/logo/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
@@ -20,19 +15,29 @@
 
   <div id="site-header"></div>
 
-  <section class="section">
+  <section class="section section-cream">
     <div class="container">
-      <nav class="breadcrumb" id="product-breadcrumb">
-        <!-- Rendered by js/product.js -->
-      </nav>
-
-      <div id="product-detail-wrap">
-        <!-- Rendered by js/product.js -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px;">
+        <nav class="breadcrumb" id="product-breadcrumb" style="margin-bottom:0;"></nav>
+        <a href="/home" class="btn btn-outline btn-sm" style="border-radius:var(--radius-pill);">&larr; Back to Home</a>
       </div>
 
-      <p id="product-not-found" style="display:none;">
-        Sorry, we couldn't find that product. <a href="shop.html">Back to Shop</a>
-      </p>
+      <div id="product-detail-wrap"></div>
+
+      <div id="product-not-found" class="shop-no-results" style="display:none;">
+        <p style="margin-bottom:14px;">Sorry, we couldn't find that product.</p>
+        <a href="/shop" class="btn btn-primary">Back to Shop</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream-alt" id="related-products-section" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">You May Also Like</span>
+        <h2 class="section-title">More From Our Kitchen</h2>
+      </div>
+      <div class="product-grid" id="related-products-grid"></div>
     </div>
   </section>
 

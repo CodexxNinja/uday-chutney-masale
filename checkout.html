@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cart & Checkout | Uday Chutney and Masale</title>
-  <meta name="description" content="Review your cart and place your order with Uday Chutney and Masale via WhatsApp." />
-  <meta property="og:title" content="Cart & Checkout | Uday Chutney and Masale" />
-  <meta property="og:description" content="Review your cart and place your order with Uday Chutney and Masale via WhatsApp." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://udaychutneymasale.netlify.app/checkout.html" />
-  <meta property="og:image" content="https://udaychutneymasale.netlify.app/images/logo/uday-logo.jpg" />
-  <link rel="icon" type="image/jpeg" href="images/logo/uday-logo.jpg" />
-
+  <title>Basket &amp; WhatsApp Order | Uday Masale</title>
+  <meta name="description" content="Review your basket, adjust quantities or pack weights, and send your order directly to Uday Masale on WhatsApp." />
+  <link rel="icon" type="image/png" href="images/logo/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
@@ -20,51 +15,73 @@
 
   <div id="site-header"></div>
 
-  <section class="section">
+  <section class="page-banner">
     <div class="container">
-      <h1 class="section-title">Your Cart</h1>
+      <div style="margin-bottom:14px;">
+        <a href="/home" class="btn btn-outline-light btn-sm" style="border-radius:var(--radius-pill);">&larr; Back to Home</a>
+      </div>
+      <span class="section-eyebrow" style="color:var(--accent-gold);">Direct WhatsApp Ordering</span>
+      <h1>Your Basket &amp; Order</h1>
+      <p>Review your selected masalas, enter your delivery details, and send your pre-filled order directly to our WhatsApp.</p>
+    </div>
+  </section>
 
-      <div id="checkout-empty-state" style="display:none;">
-        <p>Your cart is empty.</p>
-        <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">Browse Products</a>
+  <section class="section section-cream">
+    <div class="container">
+      <div id="checkout-empty-state" class="shop-no-results" style="display:none;">
+        <p style="font-size:1.05rem; margin-bottom:16px;">Your basket is currently empty.</p>
+        <a href="/shop" class="btn btn-primary">Browse Our Products</a>
       </div>
 
       <div class="checkout-layout" id="checkout-layout">
-        <div class="checkout-cart-col">
+        <div class="checkout-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:1.3rem; color:var(--bg-burgundy);">Order Items</h2>
+            <a href="/shop" class="link-arrow" style="font-size:0.85rem;">+ Add More Items</a>
+          </div>
+
           <div id="cart-items-list">
             <!-- Rendered by js/checkout.js -->
           </div>
 
-          <div class="cart-subtotal-row">
-            <span>Subtotal</span>
-            <span id="cart-subtotal-amount">₹0</span>
+          <div class="cart-totals-box">
+            <div class="cart-subtotal-row">
+              <span>Subtotal</span>
+              <span id="cart-subtotal-amount">₹0</span>
+            </div>
+            <div class="cart-subtotal-row">
+              <span>Delivery Charges</span>
+              <span>Confirmed on WhatsApp</span>
+            </div>
+            <div class="cart-grandtotal-row">
+              <span>Grand Total</span>
+              <span id="cart-grandtotal-amount">₹0</span>
+            </div>
+            <p id="cart-unpriced-note" style="font-size:0.82rem; color:var(--text-muted); margin-top:6px; display:none;">
+              Some items have prices pending confirmation — final total will be confirmed on WhatsApp.
+            </p>
           </div>
-          <p id="cart-unpriced-note" class="variant-note" style="display:none;">
-            Some items have prices pending confirmation — final total will be confirmed on WhatsApp.
-          </p>
-
-          <a href="shop.html" class="link-arrow">← Continue Shopping</a>
         </div>
 
-        <div class="checkout-form-col">
-          <h2>Delivery Details</h2>
+        <div class="checkout-card">
+          <h2 style="font-size:1.3rem; color:var(--bg-burgundy); margin-bottom:16px;">Delivery Details</h2>
           <form id="checkout-form">
             <div class="form-group">
               <label for="cf-name">Full Name *</label>
-              <input type="text" id="cf-name" required />
+              <input type="text" id="cf-name" required placeholder="e.g. Rajesh Kulkarni" />
             </div>
             <div class="form-group">
               <label for="cf-phone">Mobile Number *</label>
-              <input type="tel" id="cf-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+              <input type="tel" id="cf-phone" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp / mobile number" />
             </div>
             <div class="form-group">
-              <label for="cf-address">Address *</label>
-              <input type="text" id="cf-address" required placeholder="House/Flat No, Street" />
+              <label for="cf-address">Street Address *</label>
+              <input type="text" id="cf-address" required placeholder="House / Flat No, Building, Street" />
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="cf-area">Area/Locality *</label>
-                <input type="text" id="cf-area" required />
+                <label for="cf-area">Area / Locality *</label>
+                <input type="text" id="cf-area" required placeholder="e.g. Rajarampuri" />
               </div>
               <div class="form-group">
                 <label for="cf-city">City *</label>
@@ -73,20 +90,23 @@
             </div>
             <div class="form-group">
               <label for="cf-pin">PIN Code *</label>
-              <input type="text" id="cf-pin" required pattern="[0-9]{6}" placeholder="6-digit PIN" />
+              <input type="text" id="cf-pin" required pattern="[0-9]{6}" placeholder="6-digit PIN code" />
             </div>
             <div class="form-group">
               <label for="cf-notes">Order Notes (optional)</label>
-              <textarea id="cf-notes" rows="2" placeholder="Delivery instructions..."></textarea>
+              <textarea id="cf-notes" rows="2" placeholder="Preferred delivery time or special instructions..."></textarea>
             </div>
 
-            <p class="checkout-delivery-note">Delivery charges will be confirmed on WhatsApp.</p>
+            <div style="margin-bottom:16px;">
+              <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">WhatsApp Message Preview</span>
+              <div class="wa-preview-box" id="wa-preview-box"></div>
+            </div>
 
             <button type="submit" class="btn btn-whatsapp btn-block btn-lg" id="place-order-btn">
-              Place Order on WhatsApp
+              Open WhatsApp &amp; Send Order
             </button>
             <p class="checkout-disclaimer">
-              This only prepares your order message — you'll need to press Send in WhatsApp to confirm. The order is not placed until you send it.
+              Clicking above opens our owner's WhatsApp chat with your pre-filled order. Simply press <strong>Send</strong> in WhatsApp — our team will confirm availability and delivery directly.
             </p>
           </form>
         </div>

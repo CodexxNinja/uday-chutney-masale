@@ -1,5 +1,5 @@
 // js/product.js
-// Logic for product.html: loads a single product by ?id=, renders detail view.
+// Logic for product.html: loads product by ?id=, handles weight variants, qty, cart, and WhatsApp order.
 
 let CURRENT_PRODUCT = null;
 let SELECTED_VARIANT_INDEX = 0;
@@ -7,8 +7,7 @@ let SELECTED_QUANTITY = 1;
 
 async function initProductPage() {
   const productId = getUrlParam('id');
-  const categories = await getCategories();
-  CATEGORY_CACHE = categories;
+  await loadProductData();
 
   if (!productId) {
     showProductNotFound();
@@ -25,33 +24,35 @@ async function initProductPage() {
   SELECTED_VARIANT_INDEX = 0;
   SELECTED_QUANTITY = 1;
 
-  document.title = `${product.name} | Uday Chutney and Masale`;
-  document.getElementById('product-page-title').textContent = `${product.name} | Uday Chutney and Masale`;
+  document.title = `${product.name} | ${BUSINESS.name}`;
+  document.getElementById('product-page-title').textContent = `${product.name} | ${BUSINESS.name}`;
   document.getElementById('product-page-description').setAttribute('content', product.shortDescription);
 
   renderBreadcrumb(product);
   renderProductDetail(product);
+  renderRelatedProducts(product);
 }
 
 function showProductNotFound() {
-  document.getElementById('product-detail-wrap').style.display = 'none';
-  document.getElementById('product-breadcrumb').style.display = 'none';
-  document.getElementById('product-not-found').style.display = 'block';
+  window.location.replace('/home');
 }
 
 function renderBreadcrumb(product) {
   const el = document.getElementById('product-breadcrumb');
   el.innerHTML = `
-    <a href="shop.html">Shop</a> /
-    <a href="shop.html?category=${product.category}">${getCategoryDisplayName(product.category)}</a> /
-    <span>${product.name}</span>
+    <a href="/home">Home</a> <span>/</span>
+    <a href="/shop">Shop</a> <span>/</span>
+    <a href="/shop?category=${product.category}">${getCategoryDisplayName(product.category)}</a> <span>/</span>
+    <span style="color:var(--text-dark); font-weight:600;">${product.name}</span>
   `;
 }
 
 function renderProductDetail(product) {
   const wrap = document.getElementById('product-detail-wrap');
   const variant = product.variants[SELECTED_VARIANT_INDEX];
-  const priceLabel = (variant.priceConfirmed && variant.price != null) ? `₹${variant.price}` : 'Price on request';
+  const unitPrice = (variant.priceConfirmed && variant.price != null) ? variant.price : null;
+  const priceLabel = unitPrice != null ? `₹${unitPrice}` : 'Price on request';
+  const totalLabel = unitPrice != null ? `₹${unitPrice * SELECTED_QUANTITY}` : 'Price on request';
 
   wrap.innerHTML = `
     <div class="product-detail">
@@ -64,47 +65,47 @@ function renderProductDetail(product) {
         <h1>${product.name}</h1>
         <p class="product-detail-desc">${product.shortDescription}</p>
 
-        <div class="product-detail-price" id="product-detail-price">${priceLabel}</div>
+        <div class="product-detail-price" id="product-detail-price">
+          ${priceLabel}
+          <span style="font-size:0.88rem; font-weight:500; color:var(--text-muted); margin-left:8px;">(${variant.weight})</span>
+        </div>
 
-        ${product.variants.length > 1 ? `
-          <div class="variant-selector">
-            <span class="variant-label">Size:</span>
-            <div class="variant-options" id="variant-options">
-              ${product.variants.map((v, i) => `
-                <button class="variant-btn ${i === SELECTED_VARIANT_INDEX ? 'active' : ''}" data-index="${i}">
-                  ${v.weight}
-                </button>
-              `).join('')}
-            </div>
+        <div class="variant-selector">
+          <span class="variant-label">Select Pack Weight</span>
+          <div class="variant-options">
+            ${product.variants.map((v, i) => `
+              <button type="button"
+                      class="variant-btn ${i === SELECTED_VARIANT_INDEX ? 'active' : ''}"
+                      data-index="${i}">
+                ${v.weight} — ${v.priceConfirmed && v.price != null ? '₹' + v.price : 'TBD'}
+              </button>
+            `).join('')}
           </div>
-        ` : ''}
-
-        ${product.variantsNote ? `<p class="variant-note">${product.variantsNote}</p>` : ''}
+        </div>
 
         <div class="quantity-selector">
-          <span class="variant-label">Quantity:</span>
-          <div class="qty-stepper">
-            <button id="qty-decrease" aria-label="Decrease quantity">−</button>
-            <span id="qty-display">${SELECTED_QUANTITY}</span>
-            <button id="qty-increase" aria-label="Increase quantity">+</button>
+          <span class="variant-label">Quantity</span>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="qty-stepper">
+              <button type="button" id="qty-decrease" aria-label="Decrease quantity">−</button>
+              <span id="qty-display">${SELECTED_QUANTITY}</span>
+              <button type="button" id="qty-increase" aria-label="Increase quantity">+</button>
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted);">Line Total: <strong style="color:var(--bg-burgundy);" id="line-total-display">${totalLabel}</strong></span>
           </div>
         </div>
 
         <div class="product-detail-actions">
-          <button class="btn btn-primary btn-lg" id="product-add-to-cart">Add to Cart</button>
-          <a href="#" class="btn btn-whatsapp btn-lg" id="product-whatsapp-order">Order on WhatsApp</a>
+          <button type="button" class="btn btn-primary btn-lg" id="product-add-to-cart">Add to Basket</button>
+          <a href="#" class="btn btn-whatsapp btn-lg" id="product-whatsapp-order" target="_blank" rel="noopener">Order on WhatsApp</a>
         </div>
 
         <div class="product-detail-tabs">
           <div class="tab-buttons">
-            <button class="tab-btn active" data-tab="description">Description</button>
-            <button class="tab-btn" data-tab="how-to-use">How to Use</button>
+            <button type="button" class="tab-btn active" data-tab="description">Description</button>
           </div>
           <div class="tab-panel active" id="tab-description">
-            <p>${product.description}${product.descriptionIsPlaceholder ? ' <span class="demo-badge">Placeholder</span>' : ''}</p>
-          </div>
-          <div class="tab-panel" id="tab-how-to-use">
-            <p>Usage instructions will be added once confirmed by the business owner. <span class="demo-badge">Placeholder</span></p>
+            <p>${product.description}</p>
           </div>
         </div>
       </div>
@@ -115,7 +116,6 @@ function renderProductDetail(product) {
 }
 
 function attachProductDetailEvents(product) {
-  // Variant selection
   document.querySelectorAll('.variant-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       SELECTED_VARIANT_INDEX = parseInt(btn.dataset.index, 10);
@@ -123,46 +123,57 @@ function attachProductDetailEvents(product) {
     });
   });
 
-  // Quantity stepper
-  const decreaseBtn = document.getElementById('qty-decrease');
-  const increaseBtn = document.getElementById('qty-increase');
-  if (decreaseBtn) {
-    decreaseBtn.addEventListener('click', () => {
-      if (SELECTED_QUANTITY > 1) {
-        SELECTED_QUANTITY--;
-        document.getElementById('qty-display').textContent = SELECTED_QUANTITY;
-      }
-    });
-  }
-  if (increaseBtn) {
-    increaseBtn.addEventListener('click', () => {
-      SELECTED_QUANTITY++;
-      document.getElementById('qty-display').textContent = SELECTED_QUANTITY;
-    });
-  }
+  const updateQtyUI = () => {
+    document.getElementById('qty-display').textContent = SELECTED_QUANTITY;
+    const variant = product.variants[SELECTED_VARIANT_INDEX];
+    const lineTotalEl = document.getElementById('line-total-display');
+    if (lineTotalEl) {
+      lineTotalEl.textContent = (variant.priceConfirmed && variant.price != null)
+        ? `₹${variant.price * SELECTED_QUANTITY}`
+        : 'Price on request';
+    }
+    updateSingleWhatsAppLink(product);
+  };
 
-  // Add to cart
+  document.getElementById('qty-decrease')?.addEventListener('click', () => {
+    if (SELECTED_QUANTITY > 1) {
+      SELECTED_QUANTITY--;
+      updateQtyUI();
+    }
+  });
+
+  document.getElementById('qty-increase')?.addEventListener('click', () => {
+    SELECTED_QUANTITY++;
+    updateQtyUI();
+  });
+
   document.getElementById('product-add-to-cart').addEventListener('click', () => {
     const variant = product.variants[SELECTED_VARIANT_INDEX];
     addToCart(product, variant, SELECTED_QUANTITY);
-    showToast(`${product.name} (${variant.weight}) added to cart`);
+    showToast(`${product.name} (${variant.weight}) added to basket`);
   });
 
-  // WhatsApp order for this product directly
+  updateSingleWhatsAppLink(product);
+}
+
+function updateSingleWhatsAppLink(product) {
   const variant = product.variants[SELECTED_VARIANT_INDEX];
-  const priceText = (variant.priceConfirmed && variant.price != null) ? `₹${variant.price}` : 'price to be confirmed';
-  const msg = `Hello! I'm interested in ordering:\n\n${product.name}\nPack: ${variant.weight}\nQuantity: ${SELECTED_QUANTITY}\nPrice: ${priceText}\n\nPlease confirm availability and delivery.`;
-  document.getElementById('product-whatsapp-order').href = buildWhatsAppLink(msg);
+  const singleCart = [{
+    name: product.name,
+    weight: variant.weight,
+    quantity: SELECTED_QUANTITY,
+    price: variant.priceConfirmed ? variant.price : null
+  }];
+  document.getElementById('product-whatsapp-order').href = buildWhatsAppLink(formatWhatsAppOrderMessage(singleCart));
+}
 
-  // Tabs
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-    });
-  });
+async function renderRelatedProducts(current) {
+  const all = await getAllProducts();
+  const related = all.filter(p => p.id !== current.id && p.available).slice(0, 3);
+  if (related.length === 0) return;
+
+  document.getElementById('related-products-section').style.display = 'block';
+  document.getElementById('related-products-grid').innerHTML = related.map(productCardHTML).join('');
 }
 
 document.addEventListener('DOMContentLoaded', initProductPage);
